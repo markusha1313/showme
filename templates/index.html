@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShowMe - Find Your Perfect Movie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShowMe - Find Your Perfect Movie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">ShowMe</div>
+                <div class="nav-links">
+                    <a href="#" id="home-link" data-key="home">Home</a>
+                    <a href="#" data-key="search">Search</a>
+                    <a href="#" data-key="popular">Popular</a>
+                </div>
+                <div class="language-switcher">
+                    <select id="language-select">
+                        <option value="en">EN</option>
+                        <option value="lv">LV</option>
+                        <option value="ru">RU</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home-page" class="hero">
+        <div class="container">
+            <h1 data-key="heroTitle">Find Your Perfect Movie</h1>
+            <p data-key="heroSubtitle">Describe what you want to watch, and our AI will find the most suitable options for you</p>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" class="search-input" id="main-search" data-key="searchPlaceholder" placeholder="Describe a movie or series you want to watch...">
+                    <button class="search-btn" id="search-button" data-key="search">Search</button>
+                </div>
+                <div class="search-examples">
+                    <div class="example-tag" data-key="example1">I want a romantic comedy in 90s style</div>
+                    <div class="example-tag" data-key="example2">A series similar to "Stranger Things"</div>
+                    <div class="example-tag" data-key="example3">A movie with a good plot and unexpected ending</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Queries Section -->
+    <section class="popular-section">
+        <div class="container">
+            <h2 class="section-title" data-key="popularQueries">Popular Queries</h2>
+            <div class="popular-grid">
+                <div class="query-card" data-query="Superhero movie with sarcastic humor">
+                    <i class="fas fa-theater-masks"></i>
+                    <h3 data-key="query1Title">Superhero Comedy</h3>
+                    <p data-key="query1Desc">Superhero movie with sarcastic humor</p>
+                </div>
+                <div class="query-card" data-query="Scandinavian detective series with cold climate atmosphere">
+                    <i class="fas fa-snowflake"></i>
+                    <h3 data-key="query2Title">Winter Detective</h3>
+                    <p data-key="query2Desc">Scandinavian detective series with cold climate atmosphere</p>
+                </div>
+                <div class="query-card" data-query="Psychological thriller with unexpected plot twist">
+                    <i class="fas fa-brain"></i>
+                    <h3 data-key="query3Title">Psychological Thriller</h3>
+                    <p data-key="query3Desc">Psychological thriller with unexpected plot twist</p>
+                </div>
+                <div class="query-card" data-query="Animated movie for the whole family with deep message">
+                    <i class="fas fa-film"></i>
+                    <h3 data-key="query4Title">Family Animation</h3>
+                    <p data-key="query4Desc">Animated movie for the whole family with deep message</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Page -->
+    <section id="results-page" class="results-page">
+        <div class="container">
+            <div class="results-header">
+                <h2 id="results-title" data-key="searchResults">Search Results</h2>
+            </div>
+            
+            <div class="refine-search">
+                <div class="search-box">
+                    <input type="text" class="search-input" id="refine-search" data-key="refinePlaceholder" placeholder="Refine your search query...">
+                    <button class="search-btn" id="refine-button" data-key="search">Search</button>
+                </div>
+            </div>
+            
+            <div class="flex">
+                <div class="filters-sidebar">
+                    <div class="filter-group">
+                        <h3 data-key="genre">Genre</h3>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <label><input type="checkbox" name="genre" value="comedy"> <span data-key="comedy">Comedy</span></label>
+                            </div>
+                            <div class="filter-option">
+                                <label><input type="checkbox" name="genre" value="drama"> <span data-key="drama">Drama</span></label>
+                            </div>
+                            <div class="filter-option">
+                                <label><input type="checkbox" name="genre" value="action"> <span data-key="action">Action</span></label>
+                            </div>
+                            <div class="filter-option">
+                                <label><input type="checkbox" name="genre" value="romance"> <span data-key="romance">Romance</span></label>
+                            </div>
+                            <div class="filter-option">
+                                <label><input type="checkbox" name="genre" value="thriller"> <span data-key="thriller">Thriller</span></label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3 data-key="year">Year</h3>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <label><input type="radio" name="year" value="all" checked> <span data-key="allYears">All years</span></label>
+                            </div>
+                            <div class="filter-option">
+                                <label><input type="radio" name="year" value="2020"> <span>2020+</span></label>
+                            </div>
+                            <div class="filter-option">
+                                <label><input type="radio" name="year" value="2010"> <span>2010-2019</span></label>
+                            </div>
+                            <div class="filter-option">
+                                <label><input type="radio" name="year" value="2000"> <span>2000-2009</span></label>
+                            </div>
+                            <div class="filter-option">
+                                <label><input type="radio" name="year" value="1990"> <span data-key="before2000">Before 2000</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="results-grid" id="results-container">
+                    <!-- Results will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detail Page -->
+    <section id="detail-page" class="detail-page">
+        <div class="movie-banner">
+            <div class="banner-background" id="detail-banner"></div>
+            <div class="banner-content">
+                <img src="" alt="" class="banner-poster" id="detail-poster">
+                <div class="banner-info">
+                    <h1 class="banner-title" id="detail-title"></h1>
+                    <div class="banner-meta">
+                        <span id="detail-year"></span>
+                        <span id="detail-runtime"></span>
+                        <span id="detail-rating"></span>
+                    </div>
+                    <div class="banner-actions">
+                        <button class="btn btn-primary btn-large" id="trailer-btn" data-key="watchTrailer">Watch Trailer</button>
+                        <button class="btn btn-secondary btn-large" id="watch-btn" data-key="whereToWatch">Where to Watch</button>
+                    </div>
+                    <p id="detail-description"></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="movie-details">
+            <div class="container">
+                <div class="details-content">
+                    <div class="details-main">
+                        <div class="detail-section">
+                            <h2 data-key="description">Description</h2>
+                            <p id="full-description"></p>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <h2 data-key="cast">Cast</h2>
+                            <div class="cast-scroll" id="cast-container">
+                                <!-- Cast will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="details-sidebar">
+                        <div class="detail-section">
+                            <h2 data-key="information">Information</h2>
+                            <div class="info-item">
+                                <span class="info-label" data-key="director">Director:</span>
+                                <span id="info-director"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-key="genres">Genres:</span>
+                                <span id="info-genres"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-key="country">Country:</span>
+                                <span id="info-country"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-key="language">Language:</span>
+                                <span id="info-language"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-key="releaseDate">Release Date:</span>
+                                <span id="info-release"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="similar-movies">
+                    <h2 data-key="similarMovies">Similar Movies</h2>
+                    <div class="movies-scroll" id="similar-container">
+                        <!-- Similar movies will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#" data-key="about">About Us</a>
+                <a href="#" data-key="contact">Contact</a>
+                <a href="#" data-key="privacy">Privacy</a>
+                <a href="#" data-key="terms">Terms</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 ShowMe. <span data-key="allRights">All rights reserved</span>.
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
